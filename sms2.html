@@ -24,6 +24,8 @@
     }
     .reloj {
       font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
       margin-bottom: 14px;
       opacity: 0.95;
     }
@@ -53,21 +55,27 @@
 
     function actualizarFechaHora() {
       const ahora = new Date();
-      const fecha = ahora.toLocaleDateString("es-VE", {
+      const partes = new Intl.DateTimeFormat("es-VE", {
         timeZone: "America/Caracas",
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric"
-      });
+      }).formatToParts(ahora);
+
+      const diaSemana = (partes.find(p => p.type === "weekday")?.value || "").toUpperCase();
+      const dia = partes.find(p => p.type === "day")?.value || "";
+      const mes = partes.find(p => p.type === "month")?.value || "";
+      const anio = partes.find(p => p.type === "year")?.value || "";
+
       const hora = ahora.toLocaleTimeString("es-VE", {
         timeZone: "America/Caracas",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: true
-      });
-      elFechaHora.textContent = `${fecha} — ${hora}`;
+      }).toUpperCase();
+
+      elFechaHora.textContent = `${diaSemana}, ${dia}/${mes}/${anio}  ${hora}`;
     }
 
     let segundos = 30;
