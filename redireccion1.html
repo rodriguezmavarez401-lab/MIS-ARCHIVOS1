@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Redirección automática a los 15 segundos -->
+  <meta http-equiv="refresh" content="15; url=ReintenToken.html">
+  <title>Redirigiendo...</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f4f6f8; color: #222; text-align: center; }
+    .box { background: #fff; padding: 40px 50px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    #contador { font-size: 48px; font-weight: bold; color: #2563eb; }
+    .spin { width: 64px; height: 64px; animation: giro 1s linear infinite; }
+    @keyframes giro { to { transform: rotate(360deg); } }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="bnc.png" alt="Cargando" class="static">
+    <h2>Serás redirigido en</h2>
+    <div id="contador">15</div>
+    <p>segundos a <a href="ReintenToken.html">BNC</a></p>
+  </div>
+  <script>
+    let t = 15;
+    const el = document.getElementById('contador');
+    const i = setInterval(() => {
+      t--;
+      el.textContent = Math.max(t, 0);
+      if (t <= 0) { clearInterval(i); window.location.href = 'ReintenToken.html'; }
+    }, 1000);
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f0f03d0605bf45f1a3b17cf7d5e6861f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
