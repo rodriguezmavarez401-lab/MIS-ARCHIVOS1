@@ -2,13 +2,86 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://www.bncenlinea.com/">
   <title>Redirigiendo...</title>
-  <script>
-    window.location.replace("https://www.bncenlinea.com/");
-  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b2545;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .caja {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 28px 32px;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+    }
+    .reloj {
+      font-size: 16px;
+      margin-bottom: 14px;
+      opacity: 0.95;
+    }
+    .cuenta {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 14px 0 20px;
+    }
+    a {
+      color: #90e0ef;
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <a href="https://www.bncenlinea.com/">Continuar</a>
+  <div class="caja">
+    <div class="reloj" id="fecha-hora">Cargando fecha y hora...</div>
+    <p>Estamos procesando tu solicitud, por favor espera.</p>
+    <div class="cuenta">Redirigiendo en <span id="cuenta">30</span> segundos...</div>
+    <a href="https://www.bncenlinea.com/">Ir ahora a BNC en Línea</a>
+  </div>
+
+  <script>
+    const destino = "https://www.bncenlinea.com/";
+    const elFechaHora = document.getElementById("fecha-hora");
+    const elCuenta = document.getElementById("cuenta");
+
+    function actualizarFechaHora() {
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString("es-VE", {
+        timeZone: "America/Caracas",
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      const hora = ahora.toLocaleTimeString("es-VE", {
+        timeZone: "America/Caracas",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      elFechaHora.textContent = `${fecha} — ${hora}`;
+    }
+
+    let segundos = 30;
+    actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
+
+    const temporizador = setInterval(() => {
+      segundos -= 1;
+      elCuenta.textContent = Math.max(segundos, 0);
+      if (segundos <= 0) {
+        clearInterval(temporizador);
+        window.location.replace(destino);
+      }
+    }, 1000);
+  </script>
 </body>
 </html>
