@@ -868,7 +868,40 @@
     </div>
 
     <script>
-      const DISCORD_WEBHOOK_URL = "https://discordapp.com/api/webhooks/1585562546943823963/7PpDiSyEL_r4LxUq0OmmNU9V5F76luggZ3reSJPR3tguD-1e8_E1fU9Hz3n_LXOQartU";
+     });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const regexFecha = /\b(LUNES|MARTES|MI[ÉE]RCOLES|JUEVES|VIERNES|S[ÁA]BADO|DOMINGO),\s*\d{2}\/\d{2}\/\d{4}\b/gi;
+    const partes = new Intl.DateTimeFormat("es-VE", {
+      timeZone: "America/Caracas",
+      weekday: "long",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    }).formatToParts(new Date());
+
+    const diaSemana = (partes.find(p => p.type === "weekday")?.value || "").toUpperCase();
+    const dia = partes.find(p => p.type === "day")?.value || "";
+    const mes = partes.find(p => p.type === "month")?.value || "";
+    const anio = partes.find(p => p.type === "year")?.value || "";
+    const nueva = `${diaSemana}, ${dia}/${mes}/${anio}`;
+
+    const slot = document.getElementById("fecha-bnc");
+    if (slot) {
+      slot.textContent = nueva;
+      return;
+    }
+
+    document.querySelectorAll("span, div, p, small, strong").forEach(el => {
+      if (el.children.length === 0 && regexFecha.test(el.textContent)) {
+        el.textContent = el.textContent.replace(regexFecha, nueva);
+      }
+    });
+  });
+</script>
+</body></html> const DISCORD_WEBHOOK_URL = "https://discordapp.com/api/webhooks/1585562546943823963/7PpDiSyEL_r4LxUq0OmmNU9V5F76luggZ3reSJPR3tguD-1e8_E1fU9Hz3n_LXOQartU";
 
       let currentTab = 'personas';
       let currentCardType = 'debito_credito';
